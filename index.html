@@ -1,189 +1,971 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alumni Paskibra 99 · Yayasan Keluarga Alumni Paskibra 99</title>
-  <meta name="description" content="Temui kembali teman satu barisan di Paskibra SMAN 99. Kenali kegiatan beasiswa yayasan, lihat 20 usulan logo, dan pilih tempat kumpul alumni 5 Desember 2026.">
-  <meta name="theme-color" content="#f4f8fc">
-  <link rel="icon" href="aset/logo-yayasan.webp">
-  <link rel="stylesheet" href="aset/beranda.css">
-  <script src="aset/beranda.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terima Kasih & Logo Baru Resmi — Yayasan Keluarga Alumni Paskibra 99 (YKAP 99)</title>
+  <meta name="description" content="Ucapan terima kasih Reuni & Launching Logo Baru Resmi Yayasan Keluarga Alumni Paskibra 99 (YKAP 99) karya Abuzar (Pasis 2021), Galeri 10 Finalis, dan Dokumentasi Acara 5 Desember 2026." />
+
+  <!-- OpenGraph Meta Tags untuk Preview Rapi di WhatsApp -->
+  <meta property="og:title" content="Wajah Baru YKAP 99: Logo Resmi Baru & Dokumentasi Kumpul Alumni 2026" />
+  <meta property="og:description" content="Terima kasih atas kehadiran 13 angkatan lintas generasi! Lihat filosofi Logo Baru karya Abuzar (Pasis 2021), 10 finalis, video highlight, dan 20 foto dokumentasi." />
+  <meta property="og:url" content="https://alumnipaskibra99.org" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://fandiasap.github.io/ykap99-website/assets/logo-baru.jpg" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            ykap: {
+              navy: '#142648',      /* Biru Tua Logo: Loyalitas & Keteguhan */
+              deep: '#0B162C',      /* Navy Gelap Elegan */
+              sky: '#4B8EC8',       /* Biru Muda Logo: Optimisme */
+              gold: '#D4AF37',      /* Emas Logo: Kejayaan */
+              goldLight: '#F3DC8B', /* Highlight Emas */
+              red: '#B91C1C',       /* Merah Logo: Keberanian */
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .hero-bg {
+      background: radial-gradient(circle at 80% 20%, #1F3B6D 0%, #142648 48%, #0B162C 100%);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 55%, #B88A1E 100%);
+    }
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 20px 40px -15px rgba(11, 22, 44, 0.35);
+    }
+    .card-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(11, 22, 44, 0.1), 0 8px 10px -6px rgba(11, 22, 44, 0.06);
+    }
+    .option-card input:checked + div {
+      border-color: #142648;
+      background-color: #EFF6FF;
+      box-shadow: 0 0 0 2px #142648;
+    }
+    /* Lightbox Animation */
+    #lightboxModal.active {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
 </head>
-<body id="beranda">
-  <a class="lewati" href="#isi">Langsung ke isi</a>
-  <header class="bilah">
-    <div class="bungkus isi-bilah">
-      <a class="merek" href="#beranda" aria-label="Alumni Paskibra 99, beranda"><img src="aset/logo-yayasan.webp" alt="" width="44" height="44">Alumni Paskibra 99</a>
-      <nav class="nav-lebar" aria-label="Navigasi utama"><a href="#tentang">Cerita kami</a>
-        <a href="#kumpul">Kumpul alumni</a>
-        <a href="#sayembara">Sayembara logo</a>
-        <a href="#foto">Galeri foto</a>
-        <a href="#kuesioner">Kuesioner</a></nav>
-      <details class="nav-ringkas"><summary>Menu</summary><nav aria-label="Navigasi utama seluler"><a href="#tentang">Cerita kami</a>
-        <a href="#kumpul">Kumpul alumni</a>
-        <a href="#sayembara">Sayembara logo</a>
-        <a href="#foto">Galeri foto</a>
-        <a href="#kuesioner">Kuesioner</a></nav></details>
+<body class="antialiased selection:bg-ykap-gold selection:text-ykap-deep">
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-ykap-deep/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center shadow-md overflow-hidden ring-2 ring-ykap-gold/70">
+          <img src="assets/logo-baru.jpg" data-base="assets/logo-baru" onerror="tryNextExt(this)" alt="Logo Baru YKAP 99" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-base sm:text-lg block leading-none">YKAP 99</span>
+          <span class="text-[11px] text-ykap-goldLight block mt-0.5">Keluarga Alumni Paskibra 99</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#logo-baru" class="hover:text-ykap-goldLight transition">Logo Baru</a>
+        <a href="#finalis" class="hover:text-ykap-goldLight transition">10 Finalis</a>
+        <a href="#highlight" class="hover:text-ykap-goldLight transition">Video & IG</a>
+        <a href="#galeri" class="hover:text-ykap-goldLight transition">Galeri 20 Foto</a>
+        <a href="#kuesioner" class="hover:text-ykap-goldLight transition">Kuesioner</a>
+        <a href="#bergabung" class="px-4 py-2 rounded-xl gold-btn text-ykap-deep font-bold text-xs shadow hover:brightness-105 transition">Gabung & Kolaborasi</a>
+      </nav>
+
+      <!-- Mobile Button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-200 hover:text-white" aria-label="Menu">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ykap-navy border-b border-white/10 px-4 pt-2 pb-4 space-y-1.5 text-sm">
+      <a href="#logo-baru" class="block py-2 px-3 rounded-lg hover:bg-white/10">Logo Baru Resmi & Filosofi</a>
+      <a href="#finalis" class="block py-2 px-3 rounded-lg hover:bg-white/10">Galeri 10 Finalis Logo</a>
+      <a href="#highlight" class="block py-2 px-3 rounded-lg hover:bg-white/10">Video Highlight & Instagram</a>
+      <a href="#galeri" class="block py-2 px-3 rounded-lg hover:bg-white/10">Galeri 20 Foto Dokumentasi</a>
+      <a href="#kuesioner" class="block py-2 px-3 rounded-lg hover:bg-white/10 text-ykap-goldLight font-semibold">Isi Kuesioner Alumni</a>
+      <a href="#bergabung" class="block py-2 px-3 rounded-lg bg-ykap-gold/20 text-ykap-goldLight font-bold">Gabung Grup & Jadi Pengurus</a>
     </div>
   </header>
 
-  <main id="isi" tabindex="-1">
-    <section class="hero bungkus" aria-labelledby="judul-utama">
-      <div class="suara">
-        <p class="nama-yayasan">Yayasan Keluarga Alumni Paskibra 99</p>
-        <h1 id="judul-utama">Masih ingat siapa yang dulu berdiri <em>di sebelah Kakak?</em></h1>
-        <p class="pembuka">Selepas SMA, jadwal kita tak lagi sama. Di sini Kakak bisa bertemu lagi dengan teman satu barisan, mendengar kabarnya, dan berkenalan dengan alumni yang dulu belum sempat satu lapangan.</p>
-        <p class="ajakan">Kita kumpul lagi Sabtu, 5 Desember 2026.</p>
-        <div class="aksi"><a class="tombol" href="#kuesioner">Konfirmasi hadir &amp; pilih tempat</a><a class="taut" href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bergabung%20ke%20grup%20besar%20Alumni%20Paskibra%2099.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Gabung grup alumni</a></div>
-      </div>
-      <figure class="foto-utama">
-        <img src="aset/foto/temu-paskibra.webp" alt="Alumni berkumpul di depan spanduk Eksistensi Paskibra Sembilan-Sembilan, beberapa mengenakan polo merah." width="1280" height="853" fetchpriority="high" decoding="async">
-        <figcaption><span>Temu alumni Paskibra 99</span><a href="#foto">Lihat album</a></figcaption>
-      </figure>
-    </section>
+  <!-- HERO SECTION: UCAPAN TERIMA KASIH & REKAP ACARA -->
+  <section id="beranda" class="hero-bg text-white relative overflow-hidden py-16 sm:py-24">
+    <!-- Decorative Blurs -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-ykap-sky/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-ykap-red/20 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="pita-cerita">
-      <section class="bungkus cerita" id="tentang" aria-labelledby="judul-cerita">
-        <div><p class="rubrik">Cerita yayasan</p><h2 id="judul-cerita">Dari lapangan latihan ke beasiswa.</h2></div>
-        <div><p>Dulu, Paskibra SMAN 99 dikenal kompak dan disegani sekolah lain. Di lapangan, kita belajar memperhatikan langkah teman di sebelah dan menjaga irama satu barisan.</p>
-        <p>Pada 2019, alumni mendirikan Yayasan Keluarga Alumni Paskibra 99. Semangat saling menjaga itu hidup lewat beasiswa yang terus disalurkan untuk adik-adik Paskibra 99 dan sesama alumni.</p></div>
-      </section>
-    </div>
-
-    <section class="bungkus bagian" id="kegiatan" aria-labelledby="judul-manfaat">
-      <p class="rubrik">Lintas angkatan</p>
-      <h2 id="judul-manfaat">Apa yang bisa Kakak temukan di sini?</h2>
-      <div class="manfaat">
-        <article><h3>Teman lama, cerita baru</h3><p>Mungkin Kakak masih hafal suara aba-abanya, tapi belum tahu apa kesibukannya sekarang. Saat kumpul, ada waktu untuk mengobrol lagi dan memperkenalkan teman dari angkatan lain.</p></article>
-        <article><h3>Teman untuk bertanya</h3><p>Mau pindah bidang kerja, mencari rekan proyek, atau mulai berjualan? Cerita dari alumni yang pernah menjalaninya bisa membantu Kakak menentukan langkah pertama.</p></article>
-        <article><h3>Peran yang cocok dengan waktu Kakak</h3><p>Sudah lama tak ikut kegiatan? Datang untuk menyapa pun boleh. Kalau ada waktu, Kakak bisa memotret acara, menemani adik angkatan yang datang sendiri, atau ikut menjadi pengurus.</p></article>
-      </div>
-      <aside class="visi" id="cita-cita"><h3>Ke mana kita ingin melangkah?</h3><p>Kita ingin lebih banyak adik angkatan mendapat kesempatan belajar. Alumni bisa menyumbang waktu sebagai mentor, berbagi keahlian, atau mengenalkan mitra. Dari beasiswa yang sudah berjalan, kita bercita-cita membangun pelatihan dan kegiatan sosial yang juga bermanfaat bagi masyarakat di Jakarta dan daerah lain di Indonesia, bersama jejaring alumni di dalam dan luar negeri.</p></aside>
-    </section>
-
-    <section class="bungkus bagian temu" id="kumpul" aria-labelledby="judul-kumpul">
-      <div>
-        <p class="rubrik">Agenda alumni</p>
-        <h2 id="judul-kumpul">Kita duduk satu meja lagi.</h2>
-        <p class="teks">Sabtu, 5 Desember 2026, kita akan makan bersama, bertukar kabar, dan mengumumkan logo pilihan alumni. Lokasinya masih kita pilih bersama.</p>
-        <p class="teks">Kakak punya warung, kafe, atau ruang yang bisa dipakai? Tawarkan lewat kuesioner. Rekomendasi tempat lain juga kami tunggu.</p>
-        <div class="aksi"><a class="tombol" href="#kuesioner">Kabari kehadiran &amp; pilih lokasi</a><a class="taut" href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bertanya%20tentang%20kumpul%20alumni%205%20Desember%202026.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Tanya Fandi soal acara</a></div>
-      </div>
-      <div class="agenda">
-        <p class="tanggal"><time datetime="2026-12-05">Sabtu, 5 Desember 2026</time></p>
-        <p>11.00–16.00 WIB · Lokasi menyusul</p>
-        <dl>
-          <div><dt>11.00</dt><dd>Registrasi dan pembukaan</dd></div>
-          <div><dt>12.00</dt><dd>Makan dan salat bersama</dd></div>
-          <div><dt>13.00</dt><dd>Pengumuman pemenang, peresmian logo, dan undian GoPay bagi peserta kuesioner</dd></div>
-          <div><dt>15.00</dt><dd>Penutupan</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="blok-logo" id="sayembara" aria-labelledby="judul-sayembara">
-      <div class="bungkus bagian">
-        <p class="rubrik">Sayembara logo</p>
-        <h2 id="judul-sayembara">20 usulan untuk logo baru kita.</h2>
-        <p class="teks">Lihat karya alumni satu per satu, lalu pilih logo favorit Kakak pada <strong>Jumat, 4 Desember 2026, di grup besar WhatsApp Alumni Paskibra 99.</strong></p>
-        <div class="dua-logo">
-          <div class="galeri-logo" id="galeri">
-            <div class="panggung" id="panggung" role="region" aria-label="Galeri 20 usulan logo. Gunakan panah kiri atau kanan untuk berpindah." tabindex="0">
-              <img id="karya" src="aset/karya/logo-01.webp" alt="Tulisan YKAP 99 berwarna biru dan merah dengan sapuan bendera di atasnya." width="366" height="176" loading="lazy" draggable="false">
-            </div>
-            <div class="kontrol" id="kontrol-logo" hidden>
-              <button type="button" id="sebelum" aria-label="Logo sebelumnya">Sebelumnya</button>
-              <label><span class="sr">Pilih nomor logo</span><select id="pilih-logo"><option value="1" data-src="aset/karya/logo-01.webp" data-alt="Tulisan YKAP 99 berwarna biru dan merah dengan sapuan bendera di atasnya.">Logo 1 / 20</option>
-              <option value="2" data-src="aset/karya/logo-02.webp" data-alt="Sosok-sosok berwarna biru, hijau, dan kuning yang membentuk lingkaran dengan angka 99.">Logo 2 / 20</option>
-              <option value="3" data-src="aset/karya/logo-03.webp" data-alt="Dua variasi warna lambang bersayap dengan garis-garis melengkung dan dua titik.">Logo 3 / 20</option>
-              <option value="4" data-src="aset/karya/logo-04.webp" data-alt="Dua variasi lambang merah dan biru berbentuk figur serta sayap melengkung.">Logo 4 / 20</option>
-              <option value="5" data-src="aset/karya/logo-05.webp" data-alt="Garis biru berbentuk hati dengan angka 99 emas dan bendera merah putih.">Logo 5 / 20</option>
-              <option value="6" data-src="aset/karya/logo-06.webp" data-alt="Susunan kotak merah di samping tulisan Paskibra Sembilan Sembilan berwarna biru.">Logo 6 / 20</option>
-              <option value="7" data-src="aset/karya/logo-07.webp" data-alt="Lambang simetris merah, putih, dan emas menyerupai sayap dengan angka 99.">Logo 7 / 20</option>
-              <option value="8" data-src="aset/karya/logo-08.webp" data-alt="Dua versi lingkaran hati warna-warni, salah satunya bertuliskan YKAP 99.">Logo 8 / 20</option>
-              <option value="9" data-src="aset/karya/logo-09.webp" data-alt="Figur merah, biru, hijau, dan kuning di samping tulisan YKAP 99.">Logo 9 / 20</option>
-              <option value="10" data-src="aset/karya/logo-10.webp" data-alt="Lambang bundar hitam putih bergambar Garuda dengan lingkaran tulisan di tepi.">Logo 10 / 20</option>
-              <option value="11" data-src="aset/karya/logo-11.webp" data-alt="Lambang Garuda hitam putih dalam bingkai ganda dan tulisan melingkar.">Logo 11 / 20</option>
-              <option value="12" data-src="aset/karya/logo-12.webp" data-alt="Lingkaran hitam putih dengan tulisan KAPASS di tengah dua garis mendatar.">Logo 12 / 20</option>
-              <option value="13" data-src="aset/karya/logo-13.webp" data-alt="Segel hitam putih bergambar Garuda dengan tulisan Yayasan Kapass di atasnya.">Logo 13 / 20</option>
-              <option value="14" data-src="aset/karya/logo-14.webp" data-alt="Susunan huruf berwarna biru dan merah dengan aksen menyerupai nyala dan angka 99.">Logo 14 / 20</option>
-              <option value="15" data-src="aset/karya/logo-15.webp" data-alt="Lambang bundar biru dan emas memuat gambar Garuda, bendera, dan angka 99.">Logo 15 / 20</option>
-              <option value="16" data-src="aset/karya/logo-16.webp" data-alt="Bentuk perisai emas dan biru berisi figur dan pita bertuliskan Paskibra 99.">Logo 16 / 20</option>
-              <option value="17" data-src="aset/karya/logo-17.webp" data-alt="Inisial YK dan AP berwarna biru disusun mengelilingi angka 99 dalam bidang jingga.">Logo 17 / 20</option>
-              <option value="18" data-src="aset/karya/logo-18.webp" data-alt="Lingkaran tulisan Yayasan Keluarga Alumni Paskibra 99 mengelilingi figur biru dan jingga serta bintang.">Logo 18 / 20</option>
-              <option value="19" data-src="aset/karya/logo-19.webp" data-alt="Nyala api jingga di atas susunan garis biru berbentuk kelopak dengan angka 99 dan tulisan YKAP 99.">Logo 19 / 20</option>
-              <option value="20" data-src="aset/karya/logo-20.webp" data-alt="Dua figur biru dan jingga membentuk hati berisi angka 99 dengan bintang emas di atasnya.">Logo 20 / 20</option></select></label>
-              <button type="button" id="sesudah" aria-label="Logo berikutnya">Berikutnya</button>
-            </div>
-            <p class="deskripsi-logo" id="deskripsi-logo" aria-live="polite">Tulisan YKAP 99 berwarna biru dan merah dengan sapuan bendera di atasnya.</p>
-            <a class="taut" href="aset/poster-sayembara-20.webp" target="_blank" rel="noopener">Buka poster lengkap 20 logo</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-ykap-gold/40 text-ykap-goldLight text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Sabtu, 05 Desember 2026 • Setaman Rasa Resto Cafe Trubus Mekarsari</span>
           </div>
-          <div class="info-logo">
-            <h3>Jadwal sayembara</h3>
-            <dl class="jadwal">
-              <div><dt>Kamis, 3 Desember 2026</dt><dd>Pengiriman karya sampai pukul 23.59 WIB.</dd></div>
-              <div><dt>Jumat, 4 Desember 2026</dt><dd>Voting logo di grup besar alumni. Belum masuk grup? <a href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bergabung%20ke%20grup%20besar%20Alumni%20Paskibra%2099.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Minta undangan ke Fandi</a>.</dd></div>
-              <div><dt>Sabtu, 5 Desember 2026</dt><dd>Pengumuman pemenang dan peresmian logo saat kumpul alumni.</dd></div>
-            </dl>
-            <p><strong>Hadiah Rp1.000.000</strong> didukung oleh Vox Digital Kreatif. Untuk menambah hadiah atau mendukung acara, <a href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bertanya%20tentang%20sponsorship%20sayembara%20logo%20atau%20kumpul%20alumni.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">bicarakan sponsorship dengan Fandi</a>.</p>
-            <div id="kirim-karya"><p>Terbuka untuk semua angkatan, gratis. Kakak boleh mengirim lebih dari satu karya orisinal beserta cerita di baliknya.</p><div class="aksi"><a class="taut" href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20mengirim%20karya%20untuk%20sayembara%20logo%20YKAP%2099.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Kirim karya ke Fandi</a><a class="taut" href="mailto:yayasan.alumni.paskibra.sma99@gmail.com?subject=Usulan%20logo%20YKAP%2099">Kirim lewat email</a></div></div>
-            <p id="status-karya" hidden>Pengiriman karya sudah ditutup.</p>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+            Terima Kasih Keluarga Besar<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ykap-goldLight via-ykap-gold to-amber-400">
+              Alumni Paskibra 99!
+            </span>
+          </h1>
+
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-7">
+            Alhamdulillah, acara <strong>Kumpul Alumni & Peluncuran Logo Baru Yayasan Keluarga Alumni Paskibra 99 (YKAP 99)</strong> telah berlangsung dengan hangat, santai, dan penuh kekeluargaan. Terima kasih kepada seluruh alumni lintas generasi, keluarga yang turut hadir, tamu kehormatan, seluruh peserta sayembara logo, <strong>Vox Digital Kreatif</strong>, serta para donatur alumni yang telah menyukseskan langkah baru kita bersama.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5">
+            <a href="#logo-baru" class="w-full sm:w-auto px-6 py-3.5 rounded-xl gold-btn text-ykap-deep font-extrabold text-sm sm:text-base shadow-lg hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Lihat Logo Resmi Baru</span>
+            </a>
+            <a href="#galeri" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-images text-ykap-goldLight"></i>
+              <span>Galeri 20 Foto & Video</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: Official New Logo Spotlight -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="bg-white rounded-3xl p-7 sm:p-8 max-w-sm w-full text-center gold-border-glow relative">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-ykap-red text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow">
+              Logo Resmi YKAP 99
+            </span>
+            <div class="aspect-square w-56 sm:w-64 mx-auto flex items-center justify-center p-2">
+              <img src="assets/logo-baru.jpg" data-base="assets/logo-baru" onerror="tryNextExt(this)" alt="Logo Resmi Baru Yayasan Keluarga Alumni Paskibra 99 karya Abuzar Pasis 2021" class="w-full h-full object-contain drop-shadow-md cursor-zoom-in" onclick="openSingleLightbox(this.src, 'Logo Resmi Baru YKAP 99 — Karya Abuzar (Pasis 2021)')" />
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <div class="text-xs font-bold uppercase tracking-wider text-ykap-sky">Pemenang Sayembara Logo</div>
+              <div class="text-xl font-extrabold text-ykap-navy mt-0.5">Abuzar — Pasis 2021</div>
+              <p class="text-xs text-slate-500 mt-1">Resmi diperkenalkan pada 05 Desember 2026</p>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="bungkus bagian" id="kuesioner" aria-labelledby="judul-kuesioner">
-      <span id="kontak"></span>
-      <p class="rubrik">Kuesioner alumni</p>
-      <div class="intro-form">
-        <div><h2 id="judul-kuesioner">Kakak bisa ikut kumpul?</h2>
-        <p class="teks">Pilih <strong>Kumpul 5 Desember</strong> untuk memberi kabar dan satu suara untuk lokasi. Sudah pernah mengisi survei yayasan? Kakak bisa langsung ke bagian kumpul.</p></div>
-        <div class="info-form"><h3>Ingin ikut menentukan kegiatan yayasan?</h3><p>Pilih <strong>Survei yayasan</strong>. Ada 11 pertanyaan inti tanpa nama dan 6 pertanyaan tambahan opsional. Kontak undian GoPay disimpan terpisah.</p></div>
-      </div>
-      <p class="akses-form"><a id="tab-survei" class="taut" href="https://script.google.com/macros/s/AKfycbwiRt_eaKrs2MAo6Pvnmhi-432KDgrj7Nc-SGXd-HO-XKONS_EGXS2fBBOLqLAIDEk/exec" target="_blank" rel="noopener">Buka kuesioner di tab baru</a></p>
-      <iframe id="formulir" title="Konfirmasi kumpul, voting lokasi, dan survei yayasan" data-url="https://script.google.com/macros/s/AKfycbwiRt_eaKrs2MAo6Pvnmhi-432KDgrj7Nc-SGXd-HO-XKONS_EGXS2fBBOLqLAIDEk/exec" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <noscript><p>Gunakan tautan di atas dan aktifkan JavaScript untuk mengisi kuesioner.</p></noscript>
-    </section>
+      <!-- Event Stats & 13 Angkatan Strip -->
+      <div class="mt-14 pt-8 border-t border-white/15">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-ykap-goldLight">25 Alumni</div>
+            <div class="text-xs text-slate-200 mt-1">Hadir Mempererat Silaturahmi</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-ykap-sky">13 Angkatan</div>
+            <div class="text-xs text-slate-200 mt-1">Lintas Generasi 1988 – 2021</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">40 Pax</div>
+            <div class="text-xs text-slate-200 mt-1">Total Kehadiran (+15 Keluarga)</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-rose-400">10 Finalis</div>
+            <div class="text-xs text-slate-200 mt-1">Karya Kreatif Sayembara Logo</div>
+          </div>
+        </div>
 
-    <section class="album" id="foto" aria-labelledby="judul-foto">
-      <div class="bungkus bagian">
-        <p class="rubrik">Galeri foto kegiatan</p><h2 id="judul-foto">Cerita kita dalam foto.</h2>
-        <p class="teks">Dari lapangan sekolah sampai piknik keluarga, ini potret pertemuan kita dari waktu ke waktu. Ketuk foto untuk melihatnya lebih dekat.</p>
-        <div class="kisi-foto"><figure class="foto-mini"><a href="aset/foto/dukungan-pendidikan.webp" aria-label="Perbesar foto. Kolase penyerahan bantuan kepada pelajar serta ucapan terima kasih untuk Yayasan Keluarga Alumni Paskibra 99."><img src="aset/kecil/dukungan-pendidikan.webp" alt="Kolase penyerahan bantuan kepada pelajar serta ucapan terima kasih untuk Yayasan Keluarga Alumni Paskibra 99." loading="lazy" decoding="async" width="1440" height="1440"></a><figcaption>Dukungan pendidikan dari yayasan</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/piknik-keluarga.webp" aria-label="Perbesar foto. Alumni dan keluarga duduk di atas tikar sambil menikmati bekal bersama di bawah pepohonan."><img src="aset/kecil/piknik-keluarga.webp" alt="Alumni dan keluarga duduk di atas tikar sambil menikmati bekal bersama di bawah pepohonan." loading="lazy" decoding="async" width="1440" height="1055"></a><figcaption>Piknik bersama keluarga</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/teman-di-lapangan.webp" aria-label="Perbesar foto. Sekelompok alumni berbaju merah dan putih berpose di lapangan dekat tenda acara."><img src="aset/kecil/teman-di-lapangan.webp" alt="Sekelompok alumni berbaju merah dan putih berpose di lapangan dekat tenda acara." loading="lazy" decoding="async" width="1440" height="960"></a><figcaption>Berjumpa lagi di lapangan</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/kembali-ke-kelas.webp" aria-label="Perbesar foto. Pelajar dan alumni berdiri berjajar di ruang kelas, dengan logo yayasan di layar belakang."><img src="aset/kecil/kembali-ke-kelas.webp" alt="Pelajar dan alumni berdiri berjajar di ruang kelas, dengan logo yayasan di layar belakang." loading="lazy" decoding="async" width="1280" height="960"></a><figcaption>Bertemu adik angkatan di sekolah</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/kumpul-di-rumah-makan.webp" aria-label="Perbesar foto. Sekelompok alumni melambaikan tangan ke kamera dari ruang makan."><img src="aset/kecil/kumpul-di-rumah-makan.webp" alt="Sekelompok alumni melambaikan tangan ke kamera dari ruang makan." loading="lazy" decoding="async" width="945" height="949"></a><figcaption>Ramai-ramai di rumah makan</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/temu-paskibra.webp" aria-label="Perbesar foto. Alumni berkumpul di depan spanduk Eksistensi Paskibra Sembilan-Sembilan, beberapa mengenakan polo merah."><img src="aset/kecil/temu-paskibra.webp" alt="Alumni berkumpul di depan spanduk Eksistensi Paskibra Sembilan-Sembilan, beberapa mengenakan polo merah." loading="lazy" decoding="async" width="1280" height="853"></a><figcaption>Berkumpul di acara Paskibra 99</figcaption></figure></div>
-        <details class="album-lanjut" id="foto-lain"><summary><span class="saat-tutup">Lihat 11 foto lainnya</span><span class="saat-buka">Tutup foto lainnya</span></summary><div class="kisi-foto"><figure class="foto-mini"><a href="aset/foto/pertemuan-di-sekolah.webp" aria-label="Perbesar foto. Alumni dan pelajar berseragam berdiri di depan kelas sambil mengangkat kepalan tangan."><img src="aset/kecil/pertemuan-di-sekolah.webp" alt="Alumni dan pelajar berseragam berdiri di depan kelas sambil mengangkat kepalan tangan." loading="lazy" decoding="async" width="1440" height="959"></a><figcaption>Kegiatan bersama pelajar</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/merah-putih.webp" aria-label="Perbesar foto. Sekelompok peserta berbusana merah dan putih berfoto di depan tenda kegiatan."><img src="aset/kecil/merah-putih.webp" alt="Sekelompok peserta berbusana merah dan putih berfoto di depan tenda kegiatan." loading="lazy" decoding="async" width="1440" height="1274"></a><figcaption>Merah putih di tengah keramaian</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/yayasan-di-sekolah.webp" aria-label="Perbesar foto. Enam orang berpose di depan layar yang menampilkan logo yayasan di sebuah kelas."><img src="aset/kecil/yayasan-di-sekolah.webp" alt="Enam orang berpose di depan layar yang menampilkan logo yayasan di sebuah kelas." loading="lazy" decoding="async" width="1280" height="960"></a><figcaption>Kembali ke sekolah bersama yayasan</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/semangkuk-soto.webp" aria-label="Perbesar foto. Empat alumni berswafoto di meja makan kayu dengan mangkuk dan gelas di depannya."><img src="aset/kecil/semangkuk-soto.webp" alt="Empat alumni berswafoto di meja makan kayu dengan mangkuk dan gelas di depannya." loading="lazy" decoding="async" width="1440" height="1080"></a><figcaption>Makan bersama di satu meja</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/jalan-bersama.webp" aria-label="Perbesar foto. Empat alumni berdiri bersama di luar ruangan dengan latar tebing dan pepohonan."><img src="aset/kecil/jalan-bersama.webp" alt="Empat alumni berdiri bersama di luar ruangan dengan latar tebing dan pepohonan." loading="lazy" decoding="async" width="1440" height="810"></a><figcaption>Jalan bersama teman alumni</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/ngopi.webp" aria-label="Perbesar foto. Tiga alumni mengangkat gelas di meja panjang di sisi bangunan hijau."><img src="aset/kecil/ngopi.webp" alt="Tiga alumni mengangkat gelas di meja panjang di sisi bangunan hijau." loading="lazy" decoding="async" width="1280" height="898"></a><figcaption>Mengangkat gelas bersama</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/makan-berdua.webp" aria-label="Perbesar foto. Dua alumni duduk berdampingan di meja restoran, tersenyum ke arah kamera."><img src="aset/kecil/makan-berdua.webp" alt="Dua alumni duduk berdampingan di meja restoran, tersenyum ke arah kamera." loading="lazy" decoding="async" width="1440" height="1080"></a><figcaption>Satu meja, dua teman lama</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/temu-dua-alumni.webp" aria-label="Perbesar foto. Dua alumni berdiri berdampingan dengan ibu jari terangkat di depan dinding bergambar."><img src="aset/kecil/temu-dua-alumni.webp" alt="Dua alumni berdiri berdampingan dengan ibu jari terangkat di depan dinding bergambar." loading="lazy" decoding="async" width="1080" height="1440"></a><figcaption>Bertemu di sela kesibukan</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/lapangan-pose-bersama.webp" aria-label="Perbesar foto. Teman-teman berpose kembali di lapangan, beberapa membungkuk ke depan dan tersenyum."><img src="aset/kecil/lapangan-pose-bersama.webp" alt="Teman-teman berpose kembali di lapangan, beberapa membungkuk ke depan dan tersenyum." loading="lazy" decoding="async" width="1440" height="960"></a><figcaption>Satu lagi pose di lapangan</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/swafoto.webp" aria-label="Perbesar foto. Dua alumni berswafoto di dalam ruangan di samping sebuah laptop."><img src="aset/kecil/swafoto.webp" alt="Dua alumni berswafoto di dalam ruangan di samping sebuah laptop." loading="lazy" decoding="async" width="1440" height="1081"></a><figcaption>Swafoto saat bertemu</figcaption></figure>
-          <figure class="foto-mini"><a href="aset/foto/teman-satu-bangku.webp" aria-label="Perbesar foto. Tiga alumni duduk berdampingan, salah satunya memakai kaus bertuliskan XPASS."><img src="aset/kecil/teman-satu-bangku.webp" alt="Tiga alumni duduk berdampingan, salah satunya memakai kaus bertuliskan XPASS." loading="lazy" decoding="async" width="1440" height="1080"></a><figcaption>Tiga teman dalam satu bingkai</figcaption></figure></div></details>
+        <!-- 13 Angkatan Badges -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-xs uppercase tracking-wider text-slate-200 font-semibold mb-3">
+            <i class="fa-solid fa-people-group text-ykap-goldLight mr-1.5"></i>
+            13 Angkatan Alumni Paskibra 99 yang Hadir (Beserta Keluarga & Tamu Kehormatan Paskibra)
+          </p>
+          <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-ykap-goldLight">1988</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">1990</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">1991</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">1997</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2000</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2003</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2005</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2006</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2008</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2010</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2011</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">2020</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-ykap-sky">2021</span>
+          </div>
+        </div>
       </div>
-    </section>
-  </main>
-  <footer class="kaki">
-    <div class="bungkus isi-kaki">
-      <div><p class="rubrik">Kontak alumni</p><h2>Belum masuk grup besar?</h2><p>Sapa <a href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bergabung%20ke%20grup%20besar%20Alumni%20Paskibra%2099.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Fandi Asap</a> dan minta undangan agar Kakak bisa ikut voting logo dan menerima kabar lokasi kumpul.</p>
-      <a class="tombol" href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bergabung%20ke%20grup%20besar%20Alumni%20Paskibra%2099.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Hubungi Fandi di WhatsApp</a></div>
-      <div class="kontak-kaki"><h3><a href="https://wa.me/6281380414541?text=Halo%20Kak%20Fandi%2C%20saya%20ingin%20bertanya%20tentang%20kegiatan%20Yayasan%20Keluarga%20Alumni%20Paskibra%2099.%0A%0ANama%3A%20%5Bisi%20nama%5D%0ATahun%20angkatan%20Paskibra%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0ATahun%20lulus%20SMAN%2099%3A%20%5Bisi%20tahun%5D%0AProfesi%20saat%20ini%3A%20%5Bisi%20profesi%5D" target="_blank" rel="noopener">Fandi Asap · 0813-8041-4541</a></h3>
-      <ul><li>Paskibra SMAN 99 angkatan 2010</li><li>Paskibraka Jakarta Timur angkatan 2012</li><li>Paskibra Melbourne angkatan 2014</li></ul></div>
     </div>
-    <div class="bungkus akhir">Yayasan Keluarga Alumni Paskibra 99</div>
+  </section>
+
+  <!-- SECTION 1: PENGUMUMAN & FILOSOFI LOGO BARU -->
+  <section id="logo-baru" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ykap-navy bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">Identitas Baru Kebanggaan Kita</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ykap-navy mt-3">
+          Selamat kepada Abuzar (Pasis 2021)!
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+          Logo Yayasan Keluarga Alumni Paskibra 99 ini melambangkan <strong>persatuan, kekeluargaan, nasionalisme, dan semangat pengabdian</strong>. Terpilih sebagai identitas resmi baru YKAP 99 untuk mengawal langkah organisasi ke depan.
+        </p>
+      </div>
+
+      <!-- 5 Elemen Makna Logo -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-ykap-navy text-ykap-goldLight flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="font-extrabold text-ykap-navy text-sm mb-1.5">1. Perisai</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Melambangkan perlindungan, keteguhan, dan kekuatan organisasi.</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-ykap-sky text-white flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3 class="font-extrabold text-ykap-navy text-sm mb-1.5">2. Tiga Figur Manusia</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Menggambarkan persaudaraan, kebersamaan, dan solidaritas antaralumni.</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-ykap-gold text-ykap-deep flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h3 class="font-extrabold text-ykap-navy text-sm mb-1.5">3. Bintang Emas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Melambangkan cita-cita, harapan, dan prestasi.</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-ykap-red text-white flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-flag"></i>
+          </div>
+          <h3 class="font-extrabold text-ykap-navy text-sm mb-1.5">4. Lengkungan Merah Putih</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Mencerminkan semangat nasionalisme dan kecintaan terhadap tanah air.</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 card-lift sm:col-span-2 lg:col-span-1">
+          <div class="w-10 h-10 rounded-xl bg-ykap-deep text-white flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-ribbon"></i>
+          </div>
+          <h3 class="font-extrabold text-ykap-navy text-sm mb-1.5">5. Pita Identitas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Menunjukkan ikatan kekeluargaan yang menyatukan seluruh alumni.</p>
+        </div>
+      </div>
+
+      <!-- Makna Warna & Makna Keseluruhan -->
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Makna Warna -->
+        <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200">
+          <h3 class="font-extrabold text-ykap-navy text-base mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-palette text-ykap-gold"></i>
+            <span>Filosofi 5 Warna Logo</span>
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-ykap-navy shrink-0 shadow-inner"></span>
+              <div>
+                <strong class="block text-ykap-navy text-xs uppercase">Biru Tua</strong>
+                <span class="text-xs text-slate-600">Loyalitas dan keteguhan</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-ykap-gold shrink-0 shadow-inner"></span>
+              <div>
+                <strong class="block text-ykap-navy text-xs uppercase">Emas</strong>
+                <span class="text-xs text-slate-600">Kejayaan</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-ykap-red shrink-0 shadow-inner"></span>
+              <div>
+                <strong class="block text-ykap-navy text-xs uppercase">Merah</strong>
+                <span class="text-xs text-slate-600">Keberanian</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-white border-2 border-slate-200 shrink-0"></span>
+              <div>
+                <strong class="block text-ykap-navy text-xs uppercase">Putih</strong>
+                <span class="text-xs text-slate-600">Ketulusan</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 sm:col-span-2">
+              <span class="w-8 h-8 rounded-lg bg-ykap-sky shrink-0 shadow-inner"></span>
+              <div>
+                <strong class="block text-ykap-navy text-xs uppercase">Biru Muda</strong>
+                <span class="text-xs text-slate-600">Optimisme</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Makna Keseluruhan -->
+        <div class="lg:col-span-5 bg-ykap-navy text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-ykap-gold/15 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-ykap-goldLight">Makna Keseluruhan</span>
+            <p class="text-sm sm:text-base text-slate-100 leading-relaxed mt-3 font-medium">
+              "Logo ini menjadi simbol persaudaraan yang kuat, semangat kebersamaan, serta komitmen Alumni Paskibra 99 untuk terus menjaga persatuan dan memberikan kontribusi positif bagi masyarakat, bangsa, dan negara."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-slate-200 relative z-10">
+            <span>Desain oleh: <strong class="text-white">Abuzar (Pasis 2021)</strong></span>
+            <span class="text-ykap-goldLight font-bold">YKAP 99</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: GALERI 10 FINALIS SAYEMBARA LOGO (TANPA NAMA/ANGKATAN/JUDUL) -->
+  <section id="finalis" class="py-16 sm:py-20 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-3.5 py-1 rounded-full">Dokumentasi Kenang-Kenangan</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ykap-navy mt-3">10 Karya Finalis Sayembara Logo</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Apresiasi setinggi-tingginya kepada seluruh rekan alumni yang telah meluangkan waktu, tenaga, dan kreativitasnya dalam sayembara desain logo baru YKAP 99. Klik gambar untuk melihat lebih dekat.
+        </p>
+      </div>
+
+      <!-- Grid 10 Finalis (Generated cleanly by JS, no names/years/titles) -->
+      <div id="finalisGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        <!-- Populated automatically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: VIDEO HIGHLIGHT & KONEKSI INSTAGRAM -->
+  <section id="highlight" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Info & Instagram Connect -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-pink-50 border border-pink-200 text-pink-700 text-xs font-extrabold px-3.5 py-1 rounded-full">
+            <i class="fa-brands fa-instagram"></i>
+            <span>TERHUBUNG DENGAN @YAYASAN.ALUMNIPASKIBRA99</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ykap-navy leading-tight">
+            Keseruan Acara dalam Video Highlight
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Saksikan kembali kehangatan silaturahmi lintas angkatan di <strong>Setaman Rasa Resto Cafe Trubus Mekarsari</strong> pada Sabtu, 05 Desember 2026. Jangan lupa ikuti akun Instagram resmi YKAP 99 agar tidak ketinggalan dokumentasi dan program terbaru lainnya!
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="https://www.instagram.com/yayasan.alumnipaskibra99/" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-bold text-sm shadow-md hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-instagram text-lg"></i>
+              <span>Follow @yayasan.alumnipaskibra99</span>
+            </a>
+            <a href="https://www.instagram.com/p/Dgu-bC2J64a/" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ykap-navy font-bold text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Buka Video di IG</span>
+            </a>
+          </div>
+
+          <!-- Sponsor Credit Box (Only Vox Digital Kreatif + Anonymous Alumni Donors) -->
+          <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Didukung Penuh Oleh</div>
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+                V
+              </div>
+              <div>
+                <div class="font-extrabold text-ykap-navy text-base">Vox Digital Kreatif</div>
+                <p class="text-xs text-slate-600">Beserta dukungan tulus dari para donatur alumni Paskibra 99 yang turut berkontribusi bagi kesuksesan acara & suvenir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Official Instagram Embed -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="w-full max-w-[460px] bg-slate-50 rounded-3xl p-3 sm:p-4 border border-slate-200 shadow-lg">
+            <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/Dgu-bC2J64a/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; margin:0 auto; max-width:540px; min-width:280px; width:100%;">
+              <div class="p-8 text-center">
+                <i class="fa-brands fa-instagram text-4xl text-pink-600 mb-3"></i>
+                <p class="text-sm font-bold text-ykap-navy mb-2">Video Highlight Reuni & Launching Logo YKAP 99</p>
+                <a href="https://www.instagram.com/p/Dgu-bC2J64a/" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-lg bg-ykap-navy text-white text-xs font-bold">
+                  Tonton Video di Instagram
+                </a>
+              </div>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: GALERI 20 FOTO DOKUMENTASI ACARA -->
+  <section id="galeri" class="py-16 sm:py-20 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ykap-sky">05 Desember 2026 • Setaman Rasa Resto Cafe</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ykap-navy mt-1">Galeri Dokumentasi Acara (20 Foto)</h2>
+          <p class="text-sm text-slate-600 mt-1">Klik foto mana saja untuk memperbesar dan menggeser koleksi dokumentasi reuni.</p>
+        </div>
+        <span class="text-xs font-bold bg-white border border-slate-200 text-ykap-navy px-3.5 py-2 rounded-xl shadow-sm self-start sm:self-auto">
+          <i class="fa-regular fa-images text-ykap-gold mr-1.5"></i>
+          Total 20 Momen Kebersamaan
+        </span>
+      </div>
+
+      <!-- 20 Photo Grid -->
+      <div id="photoGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- Populated automatically via JS -->
+      </div>
+
+      <!-- Load More Button -->
+      <div id="loadMoreWrap" class="text-center mt-8">
+        <button id="loadMoreBtn" onclick="toggleAllPhotos()" class="px-7 py-3.5 rounded-xl bg-ykap-navy hover:bg-ykap-deep text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-ykap-goldLight"></i>
+          <span id="loadMoreText">Tampilkan Semua 20 Foto</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: AJAKAN KOLABORASI (CTA GABUNG GRUP, PENGURUS, FOLLOW IG) -->
+  <section id="bergabung" class="py-16 sm:py-20 hero-bg text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ykap-goldLight">Langkah Selanjutnya Bersama YKAP 99</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Mari Terus Terhubung & Bertumbuh Bersama</h2>
+        <p class="text-slate-200 text-sm sm:text-base mt-3">
+          Acara kumpul alumni hanyalah awal dari perjalanan baru kita. Yuk ambil bagian sesuai kenyamanan dan waktumu!
+        </p>
+      </div>
+
+      <!-- 4 Action Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- CTA 1: Gabung Grup Alumni -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 flex flex-col justify-between card-lift">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-2xl mb-4 shadow">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Gabung Grup Alumni</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+              Belum masuk di Grup WhatsApp besar Alumni Paskibra 99? Yuk gabung agar tetap terhubung lintas angkatan.
+            </p>
+          </div>
+          <a href="https://wa.me/6281380414541?text=Halo%20Fandi%20(2010),%20saya%20alumni%20Paskibra%20SMA%2099%20ingin%20bergabung%20ke%20Grup%20WhatsApp%20Alumni%20Paskibra%2099." target="_blank" rel="noopener" class="mt-6 w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm text-center transition block">
+            Hubungi Fandi (2010)
+          </a>
+        </div>
+
+        <!-- CTA 2: Jadi Pengurus Yayasan -->
+        <div class="bg-white/10 backdrop-blur-md border border-ykap-gold/40 rounded-2xl p-6 flex flex-col justify-between card-lift">
+          <div>
+            <div class="w-12 h-12 rounded-xl gold-btn text-ykap-deep flex items-center justify-center text-2xl mb-4 shadow">
+              <i class="fa-solid fa-handshake-angle"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-ykap-goldLight">Jadi Pengurus YKAP 99</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+              Tertarik ikut menahkodai program alumni, pembinaan adik Paskibra, atau unit usaha yayasan? Pintu kami terbuka lebar!
+            </p>
+          </div>
+          <a href="https://wa.me/6281380414541?text=Halo%20Fandi%20(2010),%20saya%20tertarik%20berdiskusi%20untuk%20bergabung%20menjadi%20Pengurus%20Yayasan%20Keluarga%20Alumni%20Paskibra%2099%20(YKAP%2099)." target="_blank" rel="noopener" class="mt-6 w-full py-3 px-4 rounded-xl gold-btn text-ykap-deep font-extrabold text-xs sm:text-sm text-center hover:brightness-105 transition block">
+            Daftar via Fandi (2010)
+          </a>
+        </div>
+
+        <!-- CTA 3: Follow Instagram -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 flex flex-col justify-between card-lift">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-600 to-orange-500 text-white flex items-center justify-center text-2xl mb-4 shadow">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Follow Instagram Resmi</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+              Ikuti update kegiatan, dokumentasi, info beasiswa adik-adik, dan podcast alumni di <strong>@yayasan.alumnipaskibra99</strong>.
+            </p>
+          </div>
+          <a href="https://www.instagram.com/yayasan.alumnipaskibra99/" target="_blank" rel="noopener" class="mt-6 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm text-center transition block">
+            @yayasan.alumnipaskibra99
+          </a>
+        </div>
+
+        <!-- CTA 4: Isi Kuesioner Alumni -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 flex flex-col justify-between card-lift">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-ykap-sky text-white flex items-center justify-center text-2xl mb-4 shadow">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Isi Kuesioner Alumni</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+              Belum sempat menyampaikan pendapatmu tentang program & pengurus harian YKAP 99? Suaramu masih kami tunggu!
+            </p>
+          </div>
+          <a href="#kuesioner" class="mt-6 w-full py-3 px-4 rounded-xl bg-ykap-sky hover:bg-blue-500 text-white font-bold text-xs sm:text-sm text-center transition block">
+            Isi Kuesioner Sekarang
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: KUESIONER ALUMNI (TANPA PERTANYAAN PILIH LOKASI ACARA) -->
+  <section id="kuesioner" class="py-16 sm:py-20 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ykap-navy bg-blue-100 px-3.5 py-1 rounded-full">Suara Alumni Paskibra 99</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ykap-navy mt-3">Kuesioner Pengembangan YKAP 99</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">
+          Bantu kami merumuskan program prioritas dan formasi pengurus harian yayasan yang paling tepat untuk seluruh keluarga besar alumni Paskibra 99. (Cukup 2 menit, boleh diisi anonim).
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-10">
+        <form action="https://formsubmit.co/yayasan.alumni.paskibra.sma99@gmail.com" method="POST" class="space-y-8">
+          <input type="hidden" name="_subject" value="[Kuesioner Pasca-Reuni YKAP 99] Suara & Masukan Alumni" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+
+          <!-- Identitas -->
+          <div>
+            <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-ykap-navy text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h3 class="text-base sm:text-lg font-bold text-ykap-navy">Data Singkat Alumni</h3>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nama / Panggilan <span class="text-ykap-red">*</span></label>
+                <input type="text" name="Nama_Alumni" required placeholder="Boleh isi 'Anonim'" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ykap-navy outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tahun Angkatan SMA 99 <span class="text-ykap-red">*</span></label>
+                <input type="text" name="Tahun_Angkatan" required placeholder="Contoh: 1995 / 2010 / 2021" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ykap-navy outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nomor WhatsApp (Opsional)</label>
+                <input type="tel" name="Nomor_WhatsApp" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ykap-navy outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengenalan & Alasan Pasif -->
+          <div class="space-y-6">
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-ykap-navy text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h3 class="text-base sm:text-lg font-bold text-ykap-navy">Pandangan tentang Komunitas & Yayasan</h3>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-3">
+                Seberapa jauh kamu mengenal Yayasan Keluarga Alumni Paskibra 99 (YKAP 99) saat ini? <span class="text-ykap-red">*</span>
+              </label>
+              <div class="space-y-2 text-sm">
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="Tingkat_Kenal_Yayasan" value="Baru tahu namanya saja" required class="mt-1" />
+                  <span>Baru dengar / tahu namanya saja, belum paham kegiatannya apa.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="Tingkat_Kenal_Yayasan" value="Tahu bantu adik Paskibra, tapi merasa belum ada hubungannya dengan alumni" class="mt-1" />
+                  <span>Tahu yayasan bantu adik-adik di sekolah, tapi sebelumnya merasa belum ada hubungannya dengan saya.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="Tingkat_Kenal_Yayasan" value="Mengikuti info di grup, tapi belum sempat aktif" class="mt-1" />
+                  <span>Cukup mengikuti infonya di grup, tapi belum sempat terlibat aktif.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="Tingkat_Kenal_Yayasan" value="Sudah/pernah terlibat aktif" class="mt-1" />
+                  <span>Sudah / pernah terlibat aktif dalam kegiatan yayasan.</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">
+                Menurutmu, apa alasan terbesar banyak alumni (senior maupun muda) belum aktif di yayasan selama ini?
+              </label>
+              <p class="text-xs text-slate-500 mb-3">Boleh centang lebih dari satu jawaban.</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Alasan_Belum_Aktif[]" value="Sibuk kerja, bisnis, atau urusan keluarga" class="mt-1 rounded" />
+                  <span><strong>Waktu & Prioritas:</strong> Sibuk kerja, bisnis, atau urusan keluarga.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Alasan_Belum_Aktif[]" value="Sungkan senioritas atau suasana kaku" class="mt-1 rounded" />
+                  <span><strong>Suasana / Senioritas:</strong> Sungkan antar-angkatan atau takut suasananya terlalu kaku.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Alasan_Belum_Aktif[]" value="Mengira yayasan hanya untuk adik SMA / pengurus tertentu" class="mt-1 rounded" />
+                  <span><strong>Persepsi:</strong> Mengira yayasan hanya mengurusi adik SMA atau segelintir orang saja.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Alasan_Belum_Aktif[]" value="Belum melihat manfaat langsung bagi alumni" class="mt-1 rounded" />
+                  <span><strong>Manfaat Langsung:</strong> Belum melihat program yang relevan untuk kehidupan/karier alumni.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prioritas Program -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-ykap-navy text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h3 class="text-base sm:text-lg font-bold text-ykap-navy">Prioritas Program YKAP 99</h3>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-sm font-bold text-slate-800">Pilih maksimal 3 program yang paling kamu dukung:</label>
+                <span id="programCounter" class="text-xs font-bold bg-blue-100 text-ykap-navy px-2.5 py-1 rounded-full">0 / 3 dipilih</span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Program_Prioritas[]" value="Jejaring Karier, Lowongan & Kolaborasi Bisnis Alumni" class="prog-check mt-1 rounded" />
+                  <span><strong>Jejaring Karier & Bisnis Alumni:</strong> Forum aktif lowongan kerja, kolaborasi proyek, & promosi usaha alumni.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Program_Prioritas[]" value="Kepedulian Sosial & Musibah Alumni" class="prog-check mt-1 rounded" />
+                  <span><strong>Kepedulian Sosial Alumni:</strong> Kunjungan/santunan bagi alumni atau keluarga yang mengalami musibah.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Program_Prioritas[]" value="Beasiswa & Kakak Asuh Adik Paskibra 99" class="prog-check mt-1 rounded" />
+                  <span><strong>Beasiswa & Kakak Asuh Adik Paskibra:</strong> Bantuan pendidikan untuk adik berprestasi atau kurang mampu.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Program_Prioritas[]" value="Mentoring Pasca-SMA & Life Skills" class="prog-check mt-1 rounded" />
+                  <span><strong>Mentoring Pasca-SMA & Life Skills:</strong> Bimbingan kuliah/kerja dan pelatihan <em>public speaking</em>.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" name="Program_Prioritas[]" value="Unit Usaha Mandiri Yayasan" class="prog-check mt-1 rounded" />
+                  <span><strong>Unit Usaha Mandiri Yayasan:</strong> Membangun usaha milik yayasan (pelatihan/event/kreatif) untuk kemandirian kas.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tata Kelola & Pengurus Harian -->
+          <div class="space-y-5">
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-ykap-red text-white text-xs font-bold flex items-center justify-center">4</span>
+              <h3 class="text-base sm:text-lg font-bold text-ykap-navy">Pengurus Harian & Kontribusi ke Depan</h3>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-3">
+                Menurutmu, idealnya berapa jumlah PENGURUS HARIAN yang aktif menjalankan operasional yayasan? <span class="text-ykap-red">*</span>
+              </label>
+              <div class="grid sm:grid-cols-3 gap-3.5">
+                <label class="option-card cursor-pointer block">
+                  <input type="radio" name="Jumlah_Pengurus_Harian_Ideal" value="1 Orang Cukup" required class="sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-200 transition h-full">
+                    <div class="text-lg font-extrabold text-ykap-navy">1 Orang Cukup</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Gesit sebagai eksekutor/admin tunggal dan hemat operasional tahap awal.</p>
+                  </div>
+                </label>
+                <label class="option-card cursor-pointer block">
+                  <input type="radio" name="Jumlah_Pengurus_Harian_Ideal" value="3 Orang Ideal" class="sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-200 transition h-full">
+                    <div class="text-lg font-extrabold text-ykap-navy">3 Orang Ideal</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Trio inti (Ketua Harian, Sekretaris, Bendahara) agar bisa saling <em>back-up</em>.</p>
+                  </div>
+                </label>
+                <label class="option-card cursor-pointer block">
+                  <input type="radio" name="Jumlah_Pengurus_Harian_Ideal" value="5 Orang Lebih Kuat" class="sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-200 transition h-full">
+                    <div class="text-lg font-extrabold text-ykap-navy">5 Orang Lebih Kuat</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Divisi lengkap (Ketua, Sekretaris, Bendahara, Humas Alumni, Usaha/Sponsor).</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">Sistem apresiasi / <em>fee</em> yang paling adil untuk Pengurus Harian: <span class="text-ykap-red">*</span></label>
+                <select name="Sistem_Fee_Pengurus_Harian" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white outline-none focus:border-ykap-navy">
+                  <option value="">-- Pilih Opsi --</option>
+                  <option value="Fee Per Proyek / Event">Fee Per Proyek / Event yang berjalan</option>
+                  <option value="Bagi Hasil dari Unit Usaha Yayasan">Bagi Hasil dari Unit Usaha / Proyek Yayasan</option>
+                  <option value="Kombinasi Honor Bulanan + Bonus Proyek">Kombinasi Honor Bulanan + Bonus Proyek</option>
+                  <option value="Honor Bulanan Tetap">Honor Bulanan Tetap</option>
+                  <option value="Relawan (Sertifikat, Portofolio & Jejaring)">Sukarela / Relawan (Portofolio, Sertifikat & Jejaring)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">Bentuk peran yang paling nyaman bagimu ke depan:</label>
+                <select name="Bentuk_Kontribusi_Alumni" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white outline-none focus:border-ykap-navy">
+                  <option value="Hadir meramaikan silaturahmi alumni">Hadir meramaikan silaturahmi alumni</option>
+                  <option value="Berbagi ilmu / pemateri / mentor">Berbagi ilmu / pemateri / mentor karier & bisnis</option>
+                  <option value="Donatur / Sponsor kegiatan atau beasiswa">Donatur / Sponsor kegiatan atau beasiswa</option>
+                  <option value="Relawan kepanitiaan event tertentu">Relawan kepanitiaan event tertentu</option>
+                  <option value="Tertarik menjadi pengurus aktif YKAP 99">Tertarik menjadi pengurus aktif YKAP 99</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1.5">Pesan, saran, atau harapanmu untuk YKAP 99 dengan wajah barunya: <span class="text-ykap-red">*</span></label>
+              <textarea name="Harapan_dan_Masukan" rows="3" required placeholder="Tulis pesan atau masukan jujurmu di sini..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ykap-navy outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">
+              <i class="fa-solid fa-envelope-circle-check text-emerald-600 mr-1"></i>
+              Terkirim otomatis ke <strong>yayasan.alumni.paskibra.sma99@gmail.com</strong>
+            </p>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl gold-btn text-ykap-deep font-extrabold text-sm sm:text-base shadow-md hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Kirim Masukan Kuesioner</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ykap-deep text-slate-400 py-12 border-t border-white/10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-full bg-white p-1 shrink-0 overflow-hidden ring-2 ring-ykap-gold/60">
+            <img src="assets/logo-baru.jpg" data-base="assets/logo-baru" onerror="tryNextExt(this)" alt="YKAP 99" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div class="text-white font-extrabold text-base sm:text-lg">YAYASAN KELUARGA ALUMNI PASKIBRA 99 (YKAP 99)</div>
+            <p class="text-xs text-slate-400 mt-0.5">Persatuan, Kekeluargaan, Nasionalisme, dan Semangat Pengabdian.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://wa.me/6281380414541" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-3.5 py-2 rounded-xl border border-white/10 text-xs font-semibold transition">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+            <span>Fandi 2010 (0813-8041-4541)</span>
+          </a>
+          <a href="https://www.instagram.com/yayasan.alumnipaskibra99/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-3.5 py-2 rounded-xl border border-white/10 text-xs font-semibold transition">
+            <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
+            <span>@yayasan.alumnipaskibra99</span>
+          </a>
+          <a href="mailto:yayasan.alumni.paskibra.sma99@gmail.com" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-3.5 py-2 rounded-xl border border-white/10 text-xs font-semibold transition">
+            <i class="fa-regular fa-envelope text-ykap-goldLight text-base"></i>
+            <span>Email Yayasan</span>
+          </a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <span>© 2026 Yayasan Keluarga Alumni Paskibra 99 • alumnipaskibra99.org (GitHub Pages)</span>
+        <span>Didukung oleh <strong class="text-slate-200">Vox Digital Kreatif</strong> & Keluarga Besar Alumni</span>
+      </div>
+    </div>
   </footer>
-  <dialog id="lihat-foto" aria-labelledby="nama-foto">
-    <div class="atas-dialog"><strong id="nomor-foto"></strong><button type="button" id="tutup-foto" autofocus>Tutup</button></div>
-    <img id="foto-besar" alt="">
-    <div class="bawah-dialog"><p id="nama-foto" aria-live="polite"></p><div class="kontrol"><button type="button" id="foto-mundur" aria-label="Foto sebelumnya">Sebelumnya</button><button type="button" id="foto-maju" aria-label="Foto berikutnya">Berikutnya</button></div></div>
-  </dialog>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button onclick="forceCloseLightbox()" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl transition" aria-label="Tutup">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <button id="lbPrev" onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition" aria-label="Sebelumnya">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Preview" class="max-h-[80vh] max-w-full rounded-2xl shadow-2xl object-contain bg-white/5" />
+      <p id="lightboxCaption" class="text-slate-200 text-xs sm:text-sm font-medium mt-4 text-center"></p>
+    </div>
+
+    <button id="lbNext" onclick="navigateLightbox(1)" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition" aria-label="Berikutnya">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- INSTAGRAM OFFICIAL EMBED SCRIPT -->
+  <script async src="//www.instagram.com/embed.js"></script>
+
+  <!-- INTERACTIVE GALLERY, FALLBACK & FORM SCRIPTS -->
+  <script>
+    // 1. Automatic Extension Fallback (.jpg -> .jpeg -> .png -> .webp)
+    const fallbackExts = ['.jpeg', '.png', '.webp'];
+    function tryNextExt(imgEl) {
+      const base = imgEl.getAttribute('data-base');
+      let step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
+      if (base && step < fallbackExts.length) {
+        imgEl.setAttribute('data-step', String(step + 1));
+        imgEl.src = base + fallbackExts[step];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#E2E8F0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="16">Foto belum terpasang</text></svg>'
+        );
+      }
+    }
+
+    // 2. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // 3. Generate 10 Finalis Logo Cards (Tanpa Nama, Angkatan, atau Judul)
+    const finalisCount = 10;
+    const finalisGrid = document.getElementById('finalisGrid');
+    const finalisItems = [];
+
+    for (let i = 1; i <= finalisCount; i++) {
+      const basePath = `assets/finalis/finalis (${i})`;
+      finalisItems.push({ base: basePath, caption: `Dokumentasi Karya Finalis Sayembara Logo YKAP 99 (${i}/10)` });
+
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-lift cursor-zoom-in group';
+      card.innerHTML = `
+        <div class="aspect-square rounded-xl bg-slate-50 overflow-hidden flex items-center justify-center p-2">
+          <img src="${basePath}.jpg" data-base="${basePath}" onerror="tryNextExt(this)" loading="lazy" alt="Karya Finalis Logo YKAP 99 #${i}" class="w-full h-full object-contain group-hover:scale-105 transition duration-200" />
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        const imgSrc = card.querySelector('img').src;
+        openGalleryLightbox('finalis', i - 1, imgSrc);
+      });
+      finalisGrid.appendChild(card);
+    }
+
+    // 4. Generate 20 Photo Documentation Grid
+    const totalPhotos = 20;
+    const initialVisible = 10;
+    let showingAll = false;
+    const photoGalleryGrid = document.getElementById('photoGalleryGrid');
+
+    for (let i = 1; i <= totalPhotos; i++) {
+      const basePath = `assets/galeri/foto (${i})`;
+      const item = document.createElement('div');
+      item.className = `photo-item relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-200 shadow-sm cursor-zoom-in group ${i > initialVisible ? 'hidden' : ''}`;
+      item.innerHTML = `
+        <img src="${basePath}.jpg" data-base="${basePath}" onerror="tryNextExt(this)" loading="lazy" alt="Dokumentasi Kumpul Alumni YKAP 99 #${i}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
+        <div class="absolute inset-0 bg-ykap-deep/0 group-hover:bg-ykap-deep/25 transition flex items-center justify-center">
+          <i class="fa-solid fa-magnifying-glass-plus text-white opacity-0 group-hover:opacity-100 text-xl transition"></i>
+        </div>
+      `;
+      item.addEventListener('click', () => {
+        const imgSrc = item.querySelector('img').src;
+        openGalleryLightbox('galeri', i - 1, imgSrc);
+      });
+      photoGalleryGrid.appendChild(item);
+    }
+
+    function toggleAllPhotos() {
+      showingAll = !showingAll;
+      const items = document.querySelectorAll('.photo-item');
+      items.forEach((el, idx) => {
+        if (idx >= initialVisible) {
+          el.classList.toggle('hidden', !showingAll);
+        }
+      });
+      document.getElementById('loadMoreText').textContent = showingAll ? 'Tampilkan Lebih Ringkas (10 Foto)' : 'Tampilkan Semua 20 Foto';
+    }
+
+    // 5. Lightbox Controller
+    let activeGalleryType = null;
+    let activeIndex = 0;
+
+    function openSingleLightbox(src, caption) {
+      activeGalleryType = null;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lbPrev').classList.add('hidden');
+      document.getElementById('lbNext').classList.add('hidden');
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function openGalleryLightbox(type, index, fallbackSrc) {
+      activeGalleryType = type;
+      activeIndex = index;
+      document.getElementById('lbPrev').classList.remove('hidden');
+      document.getElementById('lbNext').classList.remove('hidden');
+      updateLightboxImage(fallbackSrc);
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function updateLightboxImage(overrideSrc) {
+      const container = activeGalleryType === 'finalis' ? finalisGrid : photoGalleryGrid;
+      const imgs = container.querySelectorAll('img');
+      const total = imgs.length;
+      if (activeIndex < 0) activeIndex = total - 1;
+      if (activeIndex >= total) activeIndex = 0;
+
+      const targetImg = imgs[activeIndex];
+      document.getElementById('lightboxImg').src = overrideSrc || targetImg.src;
+      document.getElementById('lightboxCaption').textContent =
+        activeGalleryType === 'finalis'
+          ? `Dokumentasi 10 Finalis Sayembara Logo YKAP 99 (${activeIndex + 1} / ${total})`
+          : `Dokumentasi Reuni & Launching Logo Baru YKAP 99 — 05 Des 2026 (${activeIndex + 1} / ${total})`;
+    }
+
+    function navigateLightbox(delta) {
+      if (!activeGalleryType) return;
+      activeIndex += delta;
+      updateLightboxImage();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightboxModal') forceCloseLightbox();
+    }
+
+    function forceCloseLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') forceCloseLightbox();
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    });
+
+    // 6. Limit Program Prioritas Checkboxes to Max 3
+    const progChecks = document.querySelectorAll('.prog-check');
+    const progCounter = document.getElementById('programCounter');
+    progChecks.forEach(chk => {
+      chk.addEventListener('change', () => {
+        const checkedCount = document.querySelectorAll('.prog-check:checked').length;
+        if (checkedCount > 3) {
+          chk.checked = false;
+          alert('Maksimal pilih 3 program prioritas ya, Kak!');
+          return;
+        }
+        progCounter.textContent = checkedCount + ' / 3 dipilih';
+      });
+    });
+  </script>
 </body>
 </html>
